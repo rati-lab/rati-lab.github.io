@@ -192,8 +192,27 @@ h2{font-size:clamp(19px,5vw,22px);line-height:1.4;font-weight:800;text-wrap:bala
 .foot{margin-top:40px;text-align:center;color:var(--mut);font-size:11.5px;letter-spacing:.04em}
 a:focus-visible,button:focus-visible{outline:2.5px solid var(--rose);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 심층 d2 — 5점 척도 동그라미(기본 검사 v2 와 같은 모양 · index.html #v2css 에서 옮김) */
+.gauge{container-type:inline-size;padding-top:4px;margin-top:6px}
+.g-sides{display:flex;justify-content:space-between;font-size:13.5px;font-weight:800;padding:0 2px 12px}
+.g-sides .no{color:var(--violet,#7C4FD8)}.g-sides .yes{color:var(--rosed,#B93A67)}
+.g-rail{position:relative;display:flex;justify-content:space-between;align-items:flex-start;touch-action:pan-y;user-select:none;-webkit-user-select:none;--cb:clamp(48px,14.2vw,60px);--cm:clamp(40px,11.8vw,50px);--cs:clamp(34px,9.4vw,42px)}
+@supports (width:1cqw){.g-rail{--cb:clamp(48px,17.5cqw,60px);--cm:clamp(40px,14.5cqw,50px);--cs:clamp(34px,11.6cqw,42px)}}
+.g-line{position:absolute;left:calc(var(--cb)/2);right:calc(var(--cb)/2);top:calc(var(--cb)/2 - 3px);height:6px;border-radius:99px;background:rgba(36,28,38,.09)}
+.g-line b{position:absolute;top:0;bottom:0;left:50%;width:0;border-radius:99px;background:var(--rose,#E85D8A);transition:left .16s,width .16s}
+.g-stop{position:relative;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:var(--sz);color:var(--mut);font-family:inherit;-webkit-tap-highlight-color:transparent;--c:var(--rose,#E85D8A);--ct:#FCE4EC}
+.g-stop[data-v="1"],.g-stop[data-v="5"]{--sz:var(--cb)}.g-stop[data-v="2"],.g-stop[data-v="4"]{--sz:var(--cm)}
+.g-stop[data-v="3"]{--sz:var(--cs);--c:#A99BAA;--ct:#F1ECF1}.g-stop[data-v="1"],.g-stop[data-v="2"]{--c:var(--violet,#7C4FD8);--ct:#ECE4FB}
+.g-c{height:var(--cb);display:grid;place-items:center}
+.g-c i{display:block;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;border:2.5px solid var(--c);background:#fff;transition:background .14s,box-shadow .14s}
+.g-stop em{font-style:normal;font-size:11.5px;line-height:1.3;white-space:nowrap;margin-top:9px;color:var(--mut)}
+.g-stop.on .g-c i{background:var(--c);box-shadow:0 10px 18px -9px var(--c)}
+.g-stop.on .g-c i::after{content:"";position:absolute;left:50%;top:45%;width:24%;height:44%;border:solid #fff;border-width:0 3px 3px 0;transform:translate(-50%,-50%) rotate(45deg)}
+.g-stop.on em{color:var(--ink);font-weight:800}
+.gauge .g-rail button.g-stop,.gauge .g-rail button.g-stop:hover,.gauge .g-rail button.g-stop:active{background:none!important;border:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-radius:0!important;transform:none!important;min-height:0!important}
+.d2-note{margin:0 0 16px;padding:12px 14px;border-radius:12px;background:#FDF2F6;border:1px solid #F3C6D8;font-size:13px;line-height:1.7;color:var(--slate)}
 </style>
-<script src="deep_questions.js"></script>
+<script src="deep_questions_d2.js"></script>
 </head>
 <body>
 <svg class="mesh" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 1024">
@@ -275,7 +294,7 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--rose);outline-off
   <!-- ══ STEP 0 · 인트로 — "결과는 이메일로" 사전 공지 ══ -->
   <section class="step on" id="s0">
     <div style="display:flex;justify-content:center;margin:2px 0 18px"><img src="pd_deep.webp" alt="심층 리포트" style="height:170px" onerror="this.parentNode.remove()"></div>
-    <div class="kicker">RATI DEEP · 심층 32문항</div>
+    <div class="kicker">RATI DEEP · 심층 40문항</div>
     <h1>심층 테스트</h1>
     <p class="sub">무료 검사가 <b>유형</b>을 알려줬다면, 심층은 그 유형이 연락·썸·연애·이별에서 <b>어떻게 작동하는지</b>를 해부합니다.</p>
     <div class="evline">
@@ -299,7 +318,7 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--rose);outline-off
       </div>
     </div>
 
-    <div class="meta-line"><span>⏱️ 약 5분</span><span>✍️ 32문항</span><span>📬 이메일 발송</span></div>
+    <div class="meta-line"><span>⏱️ 약 5분</span><span>✍️ 40문항</span><span>📬 이메일 발송</span></div>
     <button class="cta" id="goGate">심층 테스트 시작하기</button>
     <a class="ghost" href="https://ratilab.com/">아직 무료 검사를 안 했어요 → 먼저 하러 가기</a>
   </section>
@@ -385,7 +404,7 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--rose);outline-off
   <!-- ══ STEP 2 · 설문 — 기존 검사(RATI_TEST)와 동일 형식·진행. 문항 32개는 원장 v2.2 대기 슬롯 ══ -->
   <section class="step" id="s2">
     <div class="prog">
-      <div class="pt"><span>심층 설문</span><span><b id="pNow">1</b> / <span id="pTot">32</span></span></div>
+      <div class="pt"><span>심층 설문</span><span><b id="pNow">1</b> / <span id="pTot">40</span></span></div>
       <div class="pbar"><i id="pFill"></i></div>
     </div>
     <div class="card" id="qCard"><!-- renderQ()가 rt-qhead + rt-q + .tqo 4종 + rt-foot를 그림 --></div>
@@ -427,7 +446,7 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--rose);outline-off
   /* ── 심층 문항 큐 — 문항 원장 v2.3 (32문항 + 모듈 인트로 4곳 E/F/H/I) · deep_questions.js에서 자동 전사 ── */
   var QUEUE=(window.RATI_DEEP&&RATI_DEEP.queue)||[];
   if(!QUEUE.length){document.title='문항 로드 실패';}
-  var TOTAL=QUEUE.filter(function(x){return x.type==='q'}).length;
+  var TOTAL=QUEUE.filter(function(x){return x.type==='q'||x.type==='l'}).length; /* d2: 보기 고르기(q) + 5점 문장(l) */
   var state={email:'',name:'',age:'',sex:'',mbti:'',answers:[],q:0};
 
   function $(id){return document.getElementById(id);}
@@ -551,7 +570,9 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--rose);outline-off
   /* ── 설문 — 기존 검사(RATI_TEST)와 동일 진행: 선택 즉시 .on 표시 → 190ms 후 자동 다음, 이전 문항으로 답 수정 ── */
   var busy=false;
   function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
-  function qIndexOf(i){var n=0;for(var k=0;k<i;k++)if(QUEUE[k].type==='q')n++;return n;} /* QUEUE 위치 → 문항 번호(0-base) */
+  function qIndexOf(i){var n=0;for(var k=0;k<i;k++)if(QUEUE[k].type==='q'||QUEUE[k].type==='l')n++;return n;}
+  function firstL(i){for(var k=0;k<QUEUE.length;k++)if(QUEUE[k].type==='l')return k===i;return false} /* 첫 5점 문장에만 안내 */
+  function dfill(v){var f=document.getElementById('dFill');if(!f)return;if(!v||v===3){f.style.width='0';return}var p=(v-1)*25;f.style.left=Math.min(50,p)+'%';f.style.width=Math.abs(p-50)+'%';f.style.background=v<3?'var(--violet,#7C4FD8)':'var(--rose,#E85D8A)'} /* QUEUE 위치 → 문항 번호(0-base) */
   function renderQ(){
     var item=QUEUE[state.q];
     var qn=qIndexOf(state.q)+1;
@@ -562,6 +583,18 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--rose);outline-off
       html+='<div class="md-intro"><div class="mi-kicker">'+esc(item.kicker||'')+'</div><h3>'+esc(item.title||'')+'</h3></div>'
         +'<div class="rt-foot"><button class="rt-back" id="qBack" '+(state.q===0?'disabled':'')+'>← 이전 문항 (답 수정)</button>'
         +'<button class="tqo" id="miGo" style="width:auto;margin:0;padding:12px 26px">계속하기</button></div>';
+    }else if(item.type==='l'){ /* d2 5점 척도 문장 — 기본 검사와 같은 동그라미 5개 */
+      var cur=state.answers[qn-1]||0,DL=['전혀 아니다','아니다','반반이다','그렇다','매우 그렇다'];
+      html+='<div class="rt-qhead"><span class="rt-qno"><b>Q'+qn+'</b> / '+TOTAL+'</span>'
+        +'<span class="rt-stage">'+esc(item.stage)+'</span><span class="rt-deep">DEEP</span></div>';
+      if(firstL(state.q))html+='<div class="d2-note">여기부터는 문장을 읽고, 나와 얼마나 같은지 5단계로 답해 주세요. 정답은 없어요.</div>';
+      html+='<h2 class="rt-q">'+esc(item.t)+'</h2>'
+        +'<div class="gauge" role="group" aria-label="응답"><div class="g-sides" aria-hidden="true"><span class="no">아니다</span><span class="yes">그렇다</span></div><div class="g-rail"><div class="g-line"><b id="dFill"></b></div>';
+      for(var w=1;w<=5;w++)html+='<button type="button" class="g-stop'+(cur===w?' on':'')+'" data-v="'+w+'"><span class="g-c"><i></i></span><em>'+DL[w-1]+'</em></button>';
+      html+='</div></div>'
+        +'<div class="rt-foot"><button class="rt-back" id="qBack" '+(state.q===0?'disabled':'')+'>← 이전 문항 (답 수정)</button>'
+        +'<span class="rt-hint">정답 없음 · 떠오르는 대로</span>'
+        +'<a class="rt-home" href="https://ratilab.com/">홈으로 나가기</a></div>';
     }else{
       html+='<div class="rt-qhead"><span class="rt-qno"><b>Q'+qn+'</b> / '+TOTAL+'</span>'
         +'<span class="rt-stage">'+esc(item.stage)+'</span><span class="rt-deep">DEEP</span></div>'
@@ -576,13 +609,17 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--rose);outline-off
     window.scrollTo(0,0);busy=false;
     var back=$('qBack');if(back)back.addEventListener('click',function(){if(state.q>0&&!busy){state.q--;renderQ();}});
     var go=document.getElementById('miGo');if(go)go.addEventListener('click',function(){state.q++;renderQ();});
+    $('qCard').querySelectorAll('.g-stop').forEach(function(b){
+      b.addEventListener('click',function(){pick(parseInt(b.getAttribute('data-v'),10),b);});
+    });
+    if(QUEUE[state.q]&&QUEUE[state.q].type==='l')dfill(state.answers[qIndexOf(state.q)]||0);
     $('qCard').querySelectorAll('.tqo[data-k]').forEach(function(b){
       b.addEventListener('click',function(){pick(parseInt(b.getAttribute('data-k'),10),b);});
     });
   }
   function pick(k,btn){
     if(busy)return;busy=true;
-    btn.classList.add('on');
+    if(btn.classList.contains('g-stop')){$('qCard').querySelectorAll('.g-stop').forEach(function(x){x.classList.toggle('on',x===btn)});dfill(k);}else btn.classList.add('on');
     state.answers[qIndexOf(state.q)]=k;
     RATI_GA('deep_question_answered',{q_num:qIndexOf(state.q)+1});try{var __qn=qIndexOf(state.q)+1;if(__qn===8||__qn===16||__qn===24)RATI_TRACK('event',{cat:'deep',label:'quiz_q'+__qn});}catch(e){}
     setTimeout(function(){
@@ -595,17 +632,15 @@ a:focus-visible,button:focus-visible{outline:2.5px solid var(--rose);outline-off
          현재는 데모: 완료 화면 전환만. 실연동 시 여기서 POST 후 성공 시 show('s3'). ── */
   function submit(){
     /* 채점 v2.3 — 트리거·루프·각본·포커스·섹션 매핑 (22문항 v1 채점 무접촉) */
-    try{
-      var byDq={};
-      QUEUE.filter(function(x){return x.type==='q'}).forEach(function(x,i){byDq[x.dq]=state.answers[i];});
-      state.scores=RATI_DEEP.score(byDq);
-    }catch(e){}
+    try{ state.scores=RATI_DEEP.score(state.answers); }catch(e){}
+    /* 기록 형식 d2 — 보기 문항은 0~3 그대로, 5점 문장은 10+답(11~15). 옛 32문항 해석기가 5점 답을 보기 번호로 잘못 읽지 않게 10을 더한다 */
+    var rec=[];QUEUE.filter(function(x){return x.type==='q'||x.type==='l'}).forEach(function(x,i){var a=state.answers[i];rec.push(typeof a!=='number'?null:(x.type==='l'?10+a:a));});
     try{localStorage.setItem('rati_deep_submission_'+Date.now(),JSON.stringify(state));}catch(e){} /* 응답 유실 방지 로컬 백업(백엔드와 병행) */
     /* 본 제출 — GAS doPost deep_submit 분기(DEEP응답 탭 기록 + 발송 파이프라인 트리거) */
-    try{RATI_TRACK('deep_submit',{email:state.email,profile:{nick:state.name,gender:state.sex,age:state.age,mbti:state.mbti},code:state.rcode||'',answers:state.answers,scores:state.scores});}catch(e){}
+    try{RATI_TRACK('deep_submit',{email:state.email,profile:{nick:state.name,gender:state.sex,age:state.age,mbti:state.mbti},code:state.rcode||'',answers:rec,scores:state.scores});}catch(e){}
     $('doneMail').textContent=state.email;
     show('s3');
-    RATI_GA('deep_quiz_done',{mbti:state.mbti,loop_stage:state.scores&&state.scores.loop.stage});try{RATI_TRACK('event',{cat:'deep',label:'submit',mbti:state.mbti,email_domain:(state.email.split('@')[1]||'')});}catch(e){}
+    RATI_GA('deep_quiz_done',{mbti:state.mbti,deep_ver:'d2'});try{RATI_TRACK('event',{cat:'deep',label:'submit',mbti:state.mbti,email_domain:(state.email.split('@')[1]||'')});}catch(e){}
     try{console.log('DEEP submit(demo)',JSON.stringify(state));}catch(e){}
   }
 })();
