@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RATI — What's your love type?</title>
+<meta name="description" content="40 statements, 4 axes, 16 love types. Find out how close you want to be, what shakes you, what you say out loud, and what you do when things get hard. Free.">
+<meta property="og:title" content="RATI — What's your love type?">
+<meta property="og:description" content="40 statements · 4 axes · 16 love types · free">
+<meta property="og:url" content="https://ratilab.com/en/">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://ratilab.com/en/">
+<link rel="alternate" hreflang="en" href="https://ratilab.com/en/">
+<link rel="alternate" hreflang="ko" href="https://ratilab.com/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- RATI English (US) v1 · 2026-12 · Korean v2 (40 statements · 5-point) localized for US readers. Records go to the same backend with ver "v2en". -->
+<style>
+:root{--ink:#241C26;--slate:#5B4E5C;--mut:#9A8C9C;--rose:#E85D8A;--rosed:#B93A67;--violet:#7C4FD8;--line:#F0DFE8;--soft:#FDF2F6;--bg:#FBF7F9;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg)}
+body{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,#FCE4EC 0%,rgba(252,228,236,0) 60%),var(--bg)}
+.wrap{max-width:480px;margin:0 auto;padding:0 18px 48px}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0}
+.brand{font-weight:800;letter-spacing:.3px;font-size:19px;color:var(--ink);text-decoration:none}.brand b{color:var(--rose)}
+.ko{font-size:12.5px;color:var(--mut);text-decoration:none;border:1px solid var(--line);padding:5px 10px;border-radius:99px;background:#fff}
+.screen{display:none}.screen.on{display:block}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:2.5px;color:var(--rosed);text-transform:uppercase}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.6px;margin:10px 0 12px;font-weight:800}
+.lead{font-size:16px;color:var(--slate)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 22px}
+.chip{font-size:12.5px;font-weight:600;padding:6px 11px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--slate)}
+.cta{display:block;width:100%;border:0;border-radius:16px;padding:17px 18px;font:inherit;font-size:16.5px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(145deg,#F27BA3,#DE5382 56%,#C43A6C);box-shadow:0 14px 26px -14px rgba(196,58,108,.75)}
+.cta:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.fine{font-size:12.5px;color:var(--mut);text-align:center;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;margin-top:16px;box-shadow:0 18px 36px -30px rgba(36,28,38,.35)}
+.axes4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.ax4{border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:#fff}
+.ax4 b{display:block;font-size:13.5px}.ax4 span{font-size:12.5px;color:var(--slate)}
+h2.sec{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--rosed);margin-bottom:10px}
+/* intake */
+label.lb{display:block;font-size:13.5px;font-weight:600;margin:16px 0 7px}
+.in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 13px;font:inherit;font-size:15px;background:#fff;color:var(--ink)}
+.seg{display:flex;gap:8px}.seg button{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 6px;font:inherit;font-size:14px;color:var(--slate);cursor:pointer}
+.seg button.on{border-color:var(--rose);background:var(--soft);color:var(--rosed);font-weight:700}
+.err{color:#C0392B;font-size:13px;margin-top:12px;min-height:1em}
+/* quiz */
+.prog{height:6px;border-radius:99px;background:rgba(36,28,38,.08);overflow:hidden;margin:4px 0 18px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#F2A6C2,var(--rose));transition:width .2s}
+.qno{font-size:13px;color:var(--mut);font-weight:600}.qno b{color:var(--ink);font-size:16px}
+.note{margin:14px 0 4px;padding:12px 14px;border-radius:12px;background:var(--soft);border:1px solid #F3C6D8;font-size:13.5px;color:var(--slate)}
+.q{font-size:23px;line-height:1.35;font-weight:700;letter-spacing:-.3px;margin:18px 0 26px;min-height:3.2em}
+.gauge{container-type:inline-size}
+.g-sides{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;padding:0 2px 12px}.g-sides .no{color:var(--violet)}.g-sides .yes{color:var(--rosed)}
+.g-rail{position:relative;display:flex;justify-content:space-between;align-items:flex-start;--cb:clamp(46px,14vw,58px);--cm:clamp(38px,11.6vw,48px);--cs:clamp(32px,9.4vw,40px)}
+@supports (width:1cqw){.g-rail{--cb:clamp(46px,17.5cqw,58px);--cm:clamp(38px,14.5cqw,48px);--cs:clamp(32px,11.6cqw,40px)}}
+.g-line{position:absolute;left:calc(var(--cb)/2);right:calc(var(--cb)/2);top:calc(var(--cb)/2 - 3px);height:6px;border-radius:99px;background:rgba(36,28,38,.09)}
+.g-line b{position:absolute;top:0;bottom:0;left:50%;width:0;border-radius:99px;background:var(--rose);transition:left .16s,width .16s}
+.g-stop{position:relative;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;width:var(--sz);font-family:inherit;-webkit-tap-highlight-color:transparent;--c:var(--rose)}
+.g-stop[data-v="1"],.g-stop[data-v="5"]{--sz:var(--cb)}.g-stop[data-v="2"],.g-stop[data-v="4"]{--sz:var(--cm)}.g-stop[data-v="3"]{--sz:var(--cs);--c:#A99BAA}.g-stop[data-v="1"],.g-stop[data-v="2"]{--c:var(--violet)}
+.g-c{height:var(--cb);display:grid;place-items:center}
+.g-c i{display:block;position:relative;width:var(--sz);height:var(--sz);border-radius:50%;border:2.5px solid var(--c);background:#fff;transition:background .14s,box-shadow .14s}
+.g-stop em{font-style:normal;font-size:11px;line-height:1.25;text-align:center;margin-top:8px;color:var(--mut);width:64px}
+.g-stop.on .g-c i{background:var(--c);box-shadow:0 10px 18px -9px var(--c)}
+.g-stop.on .g-c i::after{content:"";position:absolute;left:50%;top:45%;width:24%;height:44%;border:solid #fff;border-width:0 3px 3px 0;transform:translate(-50%,-50%) rotate(45deg)}
+.g-stop.on em{color:var(--ink);font-weight:700}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:30px}
+.lnk{border:0;background:none;font:inherit;font-size:14px;color:var(--slate);cursor:pointer;padding:8px 2px}.lnk:disabled{opacity:.35;cursor:default}
+/* result */
+.hero{text-align:center;border-radius:24px;padding:26px 18px 22px;margin-top:6px;border:1px solid var(--line)}
+.code{display:inline-block;font-weight:800;letter-spacing:10px;padding:8px 6px 8px 16px;border-radius:99px;background:#fff;font-size:20px;box-shadow:0 8px 18px -12px rgba(36,28,38,.4)}
+.char{width:150px;height:150px;margin:14px auto 4px;background-size:cover;background-position:center 12%}
+.tname{font-size:28px;font-weight:800;letter-spacing:-.5px;margin-top:6px}
+.grp{font-size:13px;font-weight:600;margin-top:6px}
+.tline{font-size:15.5px;color:var(--slate);margin-top:12px}
+.meta{font-size:12px;color:var(--mut);margin-top:14px;letter-spacing:.3px}
+.p{font-size:15px;color:var(--ink);margin-top:6px}
+.sub{font-size:13px;color:var(--mut);margin-bottom:12px}
+.axr{margin-top:16px}.axr:first-of-type{margin-top:4px}
+.axh{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700}.axh .f{color:var(--rosed)}.axh .b{color:var(--violet)}
+.bar{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#ECE4FB,#FCE4EC);margin:8px 0 6px}
+.bar i{position:absolute;top:50%;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--rose);transform:translate(-50%,-50%);box-shadow:0 4px 10px -4px rgba(36,28,38,.5)}
+.bar .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:rgba(36,28,38,.15)}
+.axt{font-size:13.5px;color:var(--slate)}
+.fr{display:grid;grid-template-columns:minmax(0,9.5em) 1fr 3.4em;align-items:center;gap:10px;margin-top:9px;font-size:13px;color:var(--slate)}
+.fr .fb{height:8px;border-radius:99px;background:rgba(36,28,38,.08);position:relative;overflow:hidden}.fr .fb b{position:absolute;top:0;bottom:0;border-radius:99px}
+.fr .fv{text-align:right;font-weight:700;color:var(--ink);font-size:12.5px}
+.fgrp{margin-top:14px}.fgrp h4{font-size:13.5px;font-weight:700}
+.big{font-size:52px;font-weight:800;letter-spacing:-1px;line-height:1}
+.band{display:inline-block;font-size:13px;font-weight:700;padding:5px 10px;border-radius:99px;background:var(--soft);color:var(--rosed);margin-left:10px;vertical-align:middle}
+.row{display:flex;gap:10px;margin-top:12px}.row .cta{flex:1}
+.btn2{display:block;width:100%;border:1.5px solid var(--line);border-radius:16px;padding:15px;font:inherit;font-size:15px;font-weight:600;background:#fff;color:var(--ink);cursor:pointer}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--slate);margin-top:12px}.chk input{margin-top:3px}
+.ok{color:#2F6B58;font-size:14px;font-weight:600;margin-top:12px}
+footer{font-size:12px;color:var(--mut);text-align:center;margin-top:36px}footer a{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top"><a class="brand" href="/en/">RATI<b>.lab</b></a><a class="ko" href="https://ratilab.com/" hreflang="ko">한국어</a></header>
+
+  <!-- HOME -->
+  <section class="screen on" id="home">
+    <div class="eyebrow">Love type test</div>
+    <h1>What's your love type?</h1>
+    <p class="lead">How close you want to be, what shakes you, what you say out loud, and what you do when things get hard — four axes, sixteen love types.</p>
+    <div class="chips"><span class="chip">40 statements</span><span class="chip">4 axes</span><span class="chip">16 types</span><span class="chip">Free · no sign-up</span></div>
+    <button class="cta" id="goStart" type="button">Take the free test</button>
+    <p class="fine">Takes a few minutes. There are no right answers.</p>
+    <div class="card">
+      <h2 class="sec">The four axes</h2>
+      <div class="axes4" id="axes4"></div>
+    </div>
+  </section>
+
+  <!-- INTAKE -->
+  <section class="screen" id="intake">
+    <div class="eyebrow">Before you start</div>
+    <h1 style="font-size:26px">A few details for your result</h1>
+    <label class="lb" for="fNick">First name or nickname</label>
+    <input class="in" id="fNick" maxlength="16" autocomplete="off" placeholder="Shown on your result">
+    <label class="lb">Gender</label>
+    <div class="seg" id="fG"><button type="button" data-v="여">Woman</button><button type="button" data-v="남">Man</button><button type="button" data-v="비공개">Prefer not to say</button></div>
+    <label class="lb" for="fAge">Age</label>
+    <input class="in" id="fAge" type="number" min="14" max="99" inputmode="numeric" placeholder="e.g. 23">
+    <label class="lb" for="fMbti">MBTI <span style="font-weight:400;color:var(--mut)">(optional)</span></label>
+    <select class="in" id="fMbti"></select>
+    <p class="err" id="iErr"></p>
+    <button class="cta" id="goQuiz" type="button">Start</button>
+    <p class="fine">Your answers are used for anonymous statistics.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="screen" id="quiz">
+    <div class="prog"><i id="pFill"></i></div>
+    <div id="qBody"></div>
+  </section>
+
+  <!-- RESULT -->
+  <section class="screen" id="result"><div id="rBody"></div></section>
+
+  <footer>RATI.lab · <a href="https://ratilab.com/">한국어</a> · <a href="/en/privacy.html">Privacy</a> · <a href="mailto:ratilab.official@gmail.com">ratilab.official@gmail.com</a></footer>
+</div>
+<script>
+(function(){
+  var C={"items":{"RB1":"On a free weekend, I want to spend it with my partner.","RB2":"I like texting my partner throughout the day, even when nothing's going on.","RB3":"The more drained I am, the more I want to be next to my partner.","RB5":"I'd see my partner as often as I possibly could.","RB6":"Even things I could do alone, I'd rather do with my partner.","RB7":"Even in a relationship, I like keeping at least one day just for myself.","RB8":"Texting back and forth all day with my partner wears me out.","RB10":"I prefer keeping my relationship and my friend group separate.","RB11":"When I start dating someone, I keep my usual schedule exactly as it was.","RB12":"After a lot of time together, I start craving time alone.","AU2":"The day after a fight, I go about my day as usual.","AU3":"If my partner sounds a little off, I figure they're just tired.","AU4":"If my partner says something that stings, I shake it off the same day.","AU5":"Even when something feels off in the relationship, I still sleep fine.","AU6":"Day to day, I trust that my partner likes me.","AU7":"When my partner is slow to reply, I keep wondering what's going on.","AU8":"Even a small change in my partner's attitude stays with me.","AU9":"After a fight, I worry this might be the end.","AU10":"I replay offhand things my partner said for days.","AU11":"I catch myself wanting to check that my partner still likes me.","TK1":"When I like something, I say so right then and there.","TK2":"When something rough happens during my day, I tell my partner about it.","TK3":"When my partner does something nice, I thank them out loud.","TK4":"Around my partner, my mood shows all over my face.","TK5":"I'm usually the first to say things like \"I love you\" or \"I miss you.\"","TK7":"A lot of the time, I keep how much I like someone to myself.","TK9":"My partner often has to ask before they know how I'm feeling.","TK10":"It takes me a long time to put my feelings into words.","TK11":"Saying affectionate things out loud feels awkward to me.","TK12":"Even when I'm struggling, I act fine around my partner.","IO1":"If something about my partner bothers me, I bring it up that same day.","IO2":"When we argue, I keep talking until we land somewhere.","IO3":"I'll mention what's bugging me even if it makes the mood heavy.","IO4":"When a fight leaves things awkward, I'm the one who brings it back up.","IO6":"If my partner says \"we need to talk,\" I'm ready to talk right then.","IO7":"When an argument looks like it's about to blow up, I step away first.","IO8":"I just swallow small annoyances and move on.","IO9":"When we disagree, I usually end up going along with my partner.","IO10":"I think past fights are better left alone.","IO11":"When an uncomfortable topic is coming up, I change the subject."},"axes":{"rb":{"front":"Reach","back":"Boundary","f":"R","b":"B","what":"How close you want to be — time together, texting, blending lives.","read":["Your own space matters a lot. Closeness works best for you with room to breathe.","You like closeness in doses and keep a good amount of your own life.","You sit near the middle — close when it feels right, apart when you need it.","You lean toward closeness, but you still keep some space of your own.","You want to be close — lots of time together, lots of texting, lives that overlap."]},"au":{"front":"Anchored","back":"Unsettled","f":"A","b":"U","what":"How much relationship signals shake you, and for how long.","read":["You notice every shift, and a worry can be hard to let go of.","Small changes in your partner tend to stay with you for a while.","Some days you shrug things off; other days a small signal sticks.","You're mostly steady — the occasional wobble passes quickly.","Little signals don't shake you. You trust where things stand."]},"tk":{"front":"Tell","back":"Keep","f":"T","b":"K","what":"How much of what you feel shows up in words and on your face.","read":["Your feelings mostly stay inside. People often have to ask.","You tend to keep feelings in until you're ready to share.","Some feelings you share easily; others you keep close.","You share most of what you feel, though some things wait.","What you feel comes out — in words, on your face, right away."]},"io":{"front":"Initiate","back":"Opt out","f":"I","b":"O","what":"Whether you bring problems up and work through them.","read":["When conflict looms, your instinct is to step back or smooth it over.","You'd often rather let small things go than start a conversation.","Sometimes you push to talk; sometimes you let it slide.","You usually raise issues, but you pick your moments.","If something's wrong, you bring it up and talk it through."]}},"facets":{"rb":[["Time together",["RB1","RB3","RB5","RB7","RB12"]],["Texting",["RB2","RB8"]],["Blending lives",["RB6","RB10","RB11"]]],"au":[["Reacting to signals",["AU3","AU7","AU8"]],["After a fight",["AU2","AU4","AU5","AU9","AU10"]],["Trusting their feelings",["AU6","AU11"]]],"tk":[["Good feelings",["TK1","TK3","TK5","TK7","TK11"]],["Hard feelings",["TK2","TK10","TK12"]],["What shows",["TK4","TK9"]]],"io":[["Bringing things up",["IO1","IO3","IO8"]],["Mid-argument",["IO2","IO6","IO7","IO9","IO11"]],["Making up",["IO4","IO10"]]]},"groups":{"RA":{"name":"Sure","line":"Close and steady.","c":"#C98A1F","bg":"#FBF3E4"},"RU":{"name":"Romance","line":"Close and deeply felt.","c":"#E85D8A","bg":"#FCEDF3"},"BA":{"name":"Ease","line":"Independent and steady.","c":"#3D9EA8","bg":"#EAF5F6"},"BU":{"name":"Twist","line":"Cool on the outside, intense on the inside.","c":"#7C4FD8","bg":"#F1EBFB"}},"spiral":{"what":"How easily small relationship signals send you overthinking. It comes from your Anchored–Unsettled answers.","bands":[[30,"Calm water","You rarely spiral. Most signals roll right off you."],[55,"Some waves","Certain moments get to you, but you find your footing again."],[75,"Choppy","Small signals can send you spinning for a while."],[100,"Storm mode","Worries pile up fast. Naming them out loud helps them shrink."]]},"types":{"RATI":{"name":"The Perfectionist","line":"A textbook partner — planned, caring, always on time. The one catch: you quietly edit people in your head.","how":"You plan, you show up, and you say how you feel. You're warm, but you rarely leave gaps. Without meaning to, you rewrite what your partner says or does into a \"better version\" in your head.","rel":"You keep a relationship steady and moving forward. The flip side: your partner may start tiptoeing a little, wondering, \"Am I doing this right?\"","tip":"Instead of getting everything right, let them see an unpolished moment now and then. Swap \"you should\" for \"I loved it when you…\""},"RATO":{"name":"The Safe Harbor","line":"Everyone feels warmer around you. But when a fight starts brewing, you don't raise your voice — you quietly turn the heat down.","how":"You reach out first, take care of people, and show affection easily. When your partner is going through it, you're the one who stays. But the moment you sense a fight, you'd rather quietly leave the room than raise your voice.","rel":"You make people feel held. The catch: the talks that actually need to happen keep getting pushed back, and your partner may wonder, \"Are we okay right now?\"","tip":"If you need to step away, leave one line behind: \"Let me cool off — we'll talk later.\" It goes a long way."},"RAKI":{"name":"The Fixer","line":"The one you want in a crisis. Ask for comfort, though, and you'll get three action plans first.","how":"You move toward people and face problems head-on. When your partner says they're struggling, you skip past the feelings and start figuring out how to help.","rel":"In a crisis, nobody's more reliable. But sometimes your partner just wanted comfort, and a solution arriving first can feel like you missed their heart.","tip":"Before the plan, try \"That sounds really hard.\" Or just ask: \"Do you want me to fix it, or just listen?\""},"RAKO":{"name":"The Rock","line":"Quietly, always there. You say you're fine — but even steady love needs to be seen to last.","how":"You show up and stay close, but you don't put much of your affection — or your stress — into words. When there's tension, you step back and absorb it instead of pushing. \"I'm fine\" is a phrase you use a lot.","rel":"You hold a relationship steady without wobbling. But because you rarely show what's inside, your partner can feel shut out, wondering what's going on in your head.","tip":"Instead of \"I'm fine,\" try one honest sentence about how you actually feel. Quiet love lasts longer when it shows itself once in a while."},"RUTI":{"name":"The All-In","line":"You bet everything on love. The bigger your heart, the bigger the worry.","how":"When you like someone, you don't hide it. You text first, and often, and you notice the second their energy shifts — and if something stings, you ask right away.","rel":"Your partner feels loved in a big way. But because you feel so much, small signals can shake you, and they may feel like they need to keep reassuring you.","tip":"When the worry hits, wait a beat before you check in. Start by remembering the affection you've already been given."},"RUTO":{"name":"The Giver","line":"Kindness turned all the way up. You adjust so much that your own voice starts to fade.","how":"You read what your partner wants and go with it — where to eat, what to do, whose way wins when you disagree. What you want rarely gets said out loud.","rel":"You're considerate, and being with you feels easy. But always adjusting can leave your partner wondering, \"What does this person actually like?\" — or feeling a little guilty.","tip":"Say what you want first, sometimes. Start small — a restaurant, a song. It helps them meet you halfway."},"RUKI":{"name":"The Slow Burn","line":"The hurt only shows up because you care this much. You hold it in, then say it all at once.","how":"Your feelings run deep, but they don't show much. If something bothers you, you sit on it for a while — then one day it all comes out. You show care through what you do, not what you say.","rel":"Your affection is quiet and it lasts. But when everything you've held in comes out at once, your partner may be caught off guard: \"Why are you only telling me now?\"","tip":"Share the small stuff as it happens. Even a little heads-up helps them see how you feel sooner."},"RUKO":{"name":"The Lingerer","line":"You love deeper than most and remember longer. Even after it ends, it echoes.","how":"You love deeply and keep a lot of it inside. When you fight or get worn out, you pull back and sort through your feelings alone. You remember past relationships for a long time.","rel":"The depth of your love — and how long it lingers — is rare. But when you go quiet to process, your partner can feel you drifting away.","tip":"Before you go off to process, leave one line: \"I need a little time to think.\" You don't have to explain everything — that one sentence can be a huge relief."},"BATI":{"name":"The Straight Shooter","line":"You say what needs to be said. You're as clear about your space as you are about your feelings.","how":"You don't beat around the bush. You're clear about how you feel, but you decide how fast you open up — and you won't be rushed.","rel":"You talk things out before misunderstandings pile up, so the relationship stays clear. Early on, though, your partner may tread carefully, wondering if you're keeping them at arm's length.","tip":"When you say something hard, add one sentence about why it matters to you. And now and then, slow down or speed up to match their pace."},"BATO":{"name":"The Free Spirit","line":"The moment you feel fenced in, the spark fades. Stepping back isn't running — you just need room to breathe.","how":"You're honest about how you feel, but if things start to feel tight, you step back to protect your space. It's not about leaving — you just need some air.","rel":"You respect your partner's freedom, which makes things easy. But when you pull away, they may wonder, \"Did I do something wrong?\"","tip":"When you need time alone, say so up front: \"I'm going to recharge for a bit.\" Giving your distance a reason is often enough to put them at ease."},"BAKI":{"name":"The Quiet One","line":"Calm on the surface, deep underneath. You don't hand your feelings out — that doesn't mean you don't have them.","how":"You look calm but feel things deeply. You don't share emotions often, but when there's a real problem, you face it instead of dodging it.","rel":"You're hard to rattle, which gives a relationship real stability. But since you don't show much, your partner may often wonder what you're actually feeling.","tip":"It doesn't have to be big — try short lines like \"Today was really nice.\" Letting a little of what you feel out makes you much easier to read."},"BAKO":{"name":"The Independent","line":"Complete on your own. That self-sufficiency is your charm — and sometimes what makes a partner feel left out.","how":"You're steady on your own. You keep feelings inside, and when something goes wrong you take some distance, sort it out, then deal with it.","rel":"Not leaning on anyone is your strength. But that self-sufficiency can leave your partner wondering, \"Do they even need me?\"","tip":"When you share a decision you reached alone, share a bit of how you got there. And once in a while, be the first to say, \"I'm glad you're here.\""},"BUTI":{"name":"The Firecracker","line":"The most fun, most fiery person in the room. When the heat drops, though, the swing is big.","how":"You watch from a distance at first — then once you open up, you go all out. When you're together you don't hide a thing, and if there's an issue, you want to settle it on the spot.","rel":"You bring energy and honesty into a relationship. But when your emotional temperature swings, your partner may struggle to keep up.","tip":"Share the calm moments as much as the fiery ones. When something big comes up, take one breath before you say it."},"BUTO":{"name":"The Intuitive","line":"You sense the cracks before anyone else. Sometimes you talk yourself out with \"It was never going to work anyway.\"","how":"You pick up on tiny shifts in people and relationships before anyone else does. You say what you feel — but when the worry grows, you sometimes step back first, telling yourself it won't work out.","rel":"You read your partner with real sensitivity. But when you reach a conclusion on your own and pull away, they're left confused about why you drifted.","tip":"When a bad feeling hits, ask how they're feeling before you decide on your own. Your gut isn't always right."},"BUKI":{"name":"The Recharger","line":"Sweetest when you're all in — and every so often, you need a season of your own. It's a rhythm, not a red flag.","how":"When you're in it, you're attentive and sweet — but you regularly need time to yourself. You may hold things in for a while, but in the end you sit down and talk it through.","rel":"You keep your own rhythm without dodging problems, which brings stability. But when you want alone time, your partner may wonder if it's their fault.","tip":"When you need to recharge, tell them up front that it's your rhythm, not about them. And share what you've been holding onto a little sooner."},"BUKO":{"name":"The Spark","line":"Unbeatable at the start — the hottest when it's hot. You didn't go cold; you ran out of fuel.","how":"At the start, no one's more devoted or sweet. But you don't show much of what's inside, and when your energy runs low, you quietly step away to cool down alone.","rel":"You pull people in deep, and fast. But when you suddenly go quiet and distant, your partner may panic: \"Did they lose interest?\"","tip":"When you need to pull back, leave one line: \"I just need to recharge.\" Even a short note that you haven't gone cold helps a lot."}}};
+  var ITEMS=[{"id":"RB1","ax":"rb","d":1},{"id":"RB2","ax":"rb","d":1},{"id":"RB3","ax":"rb","d":1},{"id":"RB5","ax":"rb","d":1},{"id":"RB6","ax":"rb","d":1},{"id":"RB7","ax":"rb","d":-1},{"id":"RB8","ax":"rb","d":-1},{"id":"RB10","ax":"rb","d":-1},{"id":"RB11","ax":"rb","d":-1},{"id":"RB12","ax":"rb","d":-1},{"id":"AU2","ax":"au","d":1},{"id":"AU3","ax":"au","d":1},{"id":"AU4","ax":"au","d":1},{"id":"AU5","ax":"au","d":1},{"id":"AU6","ax":"au","d":1},{"id":"AU7","ax":"au","d":-1},{"id":"AU8","ax":"au","d":-1},{"id":"AU9","ax":"au","d":-1},{"id":"AU10","ax":"au","d":-1},{"id":"AU11","ax":"au","d":-1},{"id":"TK1","ax":"tk","d":1},{"id":"TK2","ax":"tk","d":1},{"id":"TK3","ax":"tk","d":1},{"id":"TK4","ax":"tk","d":1},{"id":"TK5","ax":"tk","d":1},{"id":"TK7","ax":"tk","d":-1},{"id":"TK9","ax":"tk","d":-1},{"id":"TK10","ax":"tk","d":-1},{"id":"TK11","ax":"tk","d":-1},{"id":"TK12","ax":"tk","d":-1},{"id":"IO1","ax":"io","d":1},{"id":"IO2","ax":"io","d":1},{"id":"IO3","ax":"io","d":1},{"id":"IO4","ax":"io","d":1},{"id":"IO6","ax":"io","d":1},{"id":"IO7","ax":"io","d":-1},{"id":"IO8","ax":"io","d":-1},{"id":"IO9","ax":"io","d":-1},{"id":"IO10","ax":"io","d":-1},{"id":"IO11","ax":"io","d":-1}]; /* 문항 은행 40개 — 한국판 v2_items.json 과 같은 ID·축·방향 · 기록 ans2 는 이 순서 */
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbyHC6hr_7P6z-cwW4QLC33uHbPpnS7zDW-6LJ3dLTqsCP8rFKnTPX65GEu41erU-1WF/exec';
+  var LIVE=location.hostname==='ratilab.com';
+  var TEST=/[?&]test=1(&|$)/.test(location.search);
+  var SID=(function(){var v;try{var k='rati_sid';v=localStorage.getItem(k);if(!v){v=(Math.random().toString(36).slice(2,8))+Date.now().toString(36).slice(-4);localStorage.setItem(k,v);}}catch(e){v='sid'+Date.now();}return (TEST?'test_':'')+v;})();
+  var UTM=(function(){try{if(TEST)return 'test';var p=new URLSearchParams(location.search);var u=p.get('utm_source')||p.get('utm')||p.get('utm_medium')||'';if(!u&&document.referrer){try{var h=(new URL(document.referrer)).hostname;if(h&&h!==location.hostname)u=h;}catch(_){}}return u||'direct';}catch(e){return '';}})();
+  window.__EN_POSTS=[];
+  function track(kind,data){
+    var body=Object.assign({kind:kind,ts:new Date().toISOString(),page:'en',sid:SID,utm:UTM},data||{});
+    window.__EN_POSTS.push(body);
+    if(!LIVE)return; /* 미리보기·로컬에서는 서버로 보내지 않는다 */
+    try{fetch(ENDPOINT,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(body)});}catch(e){}
+  }
+  var $=function(id){return document.getElementById(id)};
+  function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function show(id){['home','intake','quiz','result'].forEach(function(s){$(s).classList.toggle('on',s===id)});window.scrollTo(0,0)}
+  var AX=['rb','au','tk','io'];
+
+  /* home */
+  $('axes4').innerHTML=AX.map(function(k){var a=C.axes[k];return '<div class="ax4"><b>'+a.f+' '+esc(a.front)+' · '+a.b+' '+esc(a.back)+'</b><span>'+esc(a.what)+'</span></div>'}).join('');
+  try{if(!sessionStorage.getItem('rati_en_view')){sessionStorage.setItem('rati_en_view','1');track('event',{cat:'en',label:'en_view'});}}catch(e){track('event',{cat:'en',label:'en_view'});}
+  $('goStart').addEventListener('click',function(){show('intake');track('event',{cat:'en',label:'en_intake'})});
+
+  /* intake */
+  var MB=['Not sure','INFP','INFJ','INTP','INTJ','ISFP','ISFJ','ISTP','ISTJ','ENFP','ENFJ','ENTP','ENTJ','ESFP','ESFJ','ESTP','ESTJ'];
+  $('fMbti').innerHTML=MB.map(function(m,i){return '<option value="'+(i===0?'모름 / 비공개':m)+'">'+m+'</option>'}).join('');
+  var gsel='';
+  $('fG').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){$('fG').querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');gsel=b.getAttribute('data-v');$('iErr').textContent=''})});
+  var profile=null;
+  $('goQuiz').addEventListener('click',function(){
+    var nick=$('fNick').value.trim(),age=$('fAge').value.trim();
+    if(!nick)return $('iErr').textContent='Please enter a name or nickname.';
+    if(!gsel)return $('iErr').textContent='Please choose an option for gender.';
+    if(!age||isNaN(+age)||+age<14||+age>99)return $('iErr').textContent='Please enter your age (14–99).';
+    profile={nick:nick,gender:gsel,age:+age,mbti:$('fMbti').value};
+    idx=0;ans=[];build();show('quiz');renderQ();track('event',{cat:'en',label:'en_start'});
+  });
+
+  /* quiz — 한국판 v2 와 같은 진행: 한 바퀴(4문항)마다 네 축을 하나씩, 같은 축 연속 없음 */
+  var ord=[],idx=0,ans=[],busy=false;
+  var GL=['Strongly disagree','Disagree','Neutral','Agree','Strongly agree'];
+  function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+  function build(){var by={};AX.forEach(function(k){by[k]=shuf(ITEMS.filter(function(q){return q.ax===k}))});
+    var out=[],last=null;for(var r=0;r<by.rb.length;r++){var o=shuf(AX.slice());if(o[0]===last){var s=o[0];o[0]=o[1];o[1]=s}o.forEach(function(k){out.push(by[k][r])});last=o[3]}ord=out}
+  function fill(v){var f=$('gFill');if(!f)return;if(!v||v===3){f.style.width='0';return}var p=(v-1)*25;f.style.left=Math.min(50,p)+'%';f.style.width=Math.abs(p-50)+'%';f.style.background=v<3?'var(--violet)':'var(--rose)'}
+  function renderQ(){
+    var q=ord[idx],cur=ans[idx]||0;$('pFill').style.width=(idx/ord.length*100)+'%';
+    var h='<div class="qno"><b>'+(idx+1)+'</b> / '+ord.length+'</div>';
+    if(idx===0)h+='<div class="note">Think about how you are in a relationship. If you\'re single right now, think of your most recent one — or how you\'d probably be. There are no right answers.</div>';
+    h+='<h2 class="q">'+esc(C.items[q.id])+'</h2><div class="gauge" role="group" aria-label="Your answer"><div class="g-sides" aria-hidden="true"><span class="no">Disagree</span><span class="yes">Agree</span></div><div class="g-rail"><div class="g-line"><b id="gFill"></b></div>';
+    for(var w=1;w<=5;w++)h+='<button type="button" class="g-stop'+(cur===w?' on':'')+'" data-v="'+w+'" aria-label="'+GL[w-1]+'"><span class="g-c"><i></i></span><em>'+GL[w-1]+'</em></button>';
+    h+='</div></div><div class="qfoot"><button class="lnk" id="qBack" type="button" '+(idx===0?'disabled':'')+'>← Back</button><button class="lnk" id="qHome" type="button">Exit</button></div>';
+    $('qBody').innerHTML=h;busy=false;fill(cur);window.scrollTo(0,0);
+    $('qBody').querySelectorAll('.g-stop').forEach(function(b){b.addEventListener('click',function(){pick(parseInt(b.getAttribute('data-v'),10),b)})});
+    $('qBack').addEventListener('click',function(){if(idx>0&&!busy){idx--;renderQ()}});
+    $('qHome').addEventListener('click',function(){show('home')});
+  }
+  function pick(v,btn){if(busy)return;busy=true;ans[idx]=v;$('qBody').querySelectorAll('.g-stop').forEach(function(b){b.classList.toggle('on',b===btn)});fill(v);
+    setTimeout(function(){if(idx===ord.length-1){finish()}else{idx++;renderQ()}},190)}
+
+  /* 채점 — 한국판 calc() 와 같은 식: 반대 방향 문항은 6−답, 축 평균(1~5) → %=(평균−1)/4×100, 평균이 3을 넘으면 앞 글자 */
+  function score(){var S={rb:[0,0],au:[0,0],tk:[0,0],io:[0,0]},byId={};
+    ord.forEach(function(q,i){var a=ans[i];if(typeof a!=='number')return;var o=q.d>0?a:6-a;S[q.ax][0]+=o;S[q.ax][1]++;byId[q.id]=o});
+    var ax={},code='';AX.forEach(function(k){var m=S[k][1]?S[k][0]/S[k][1]:3;ax[k]=Math.round((m-1)/4*100);code+=m>3?C.axes[k].f:C.axes[k].b});
+    return {code:code,ax:ax,byId:byId,n:ans.filter(function(a){return typeof a==='number'}).length}}
+  function ans2(){var m={};ord.forEach(function(q,i){m[q.id]=typeof ans[i]==='number'?ans[i]:0});return ITEMS.map(function(q){return m[q.id]||0}).join('')}
+  var res=null;
+  function finish(){
+    res=score();$('pFill').style.width='100%';
+    track('test_done',{code:res.code,n:res.n,acc:'',answers:'',ver:'v2en',ans2:ans2(),qord:ord.map(function(q){return q.id}).join(','),profile:profile});
+    renderR();show('result');
+  }
+
+  /* result */
+  function band5(v){return v<=30?0:v<=44?1:v<=55?2:v<=69?3:4}
+  function renderR(){
+    var c=res.code,t=C.types[c],g=C.groups[c.slice(0,2)],d=new Date(),ds=(d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear();
+    var spiral=100-res.ax.au,sb=C.spiral.bands.filter(function(b){return spiral<=b[0]})[0];
+    var h='<div class="hero" style="background:linear-gradient(180deg,'+g.bg+',#fff)">'
+      +'<div class="eyebrow" style="color:'+g.c+'">Your love type</div>'
+      +'<div style="margin-top:12px"><span class="code">'+c+'</span></div>'
+      +'<div class="char" style="background-image:url(\'../chars/'+c+'.webp\')" role="img" aria-label="'+esc(t.name)+' character"></div>'
+      +'<div class="tname" style="color:'+g.c+'">'+esc(t.name)+'</div>'
+      +'<div class="grp" style="color:'+g.c+'">'+esc(g.name)+' group · '+esc(g.line)+'</div>'
+      +'<p class="tline">'+esc(t.line)+'</p>'
+      +'<div class="meta">'+esc(profile.nick)+' · '+res.n+' of 40 answered · '+ds+'</div></div>';
+    h+='<div class="card"><h2 class="sec">How you love</h2><p class="p">'+esc(t.how)+'</p></div>'
+      +'<div class="card"><h2 class="sec">In a relationship</h2><p class="p">'+esc(t.rel)+'</p></div>'
+      +'<div class="card"><h2 class="sec">Try this</h2><p class="p">'+esc(t.tip)+'</p></div>';
+    h+='<div class="card"><h2 class="sec">Your 4 axes</h2><p class="sub">The dot shows where you landed between the two ends. Past the middle line (50), you get that side\'s letter.</p>'
+      +AX.map(function(k){var a=C.axes[k],v=res.ax[k];return '<div class="axr"><div class="axh"><span class="b">'+a.b+' · '+esc(a.back)+' '+(100-v)+'</span><span class="f">'+v+' '+esc(a.front)+' · '+a.f+'</span></div>'
+        +'<div class="bar"><span class="mid"></span><i style="left:'+v+'%;border-color:'+(v>=50?'var(--rose)':'var(--violet)')+'"></i></div><div class="axt">'+esc(a.read[band5(v)])+'</div></div>'}).join('')+'</div>';
+    h+='<div class="card"><h2 class="sec">Where you split</h2><p class="sub">Each axis has a few parts. You can lean one way in one part and the other way in another.</p>'
+      +AX.map(function(k){var a=C.axes[k];return '<div class="fgrp"><h4>'+esc(a.front)+' / '+esc(a.back)+'</h4>'+C.facets[k].map(function(f){var vs=f[1].map(function(id){return res.byId[id]}).filter(function(x){return typeof x==='number'});if(!vs.length)return '';
+        var m=vs.reduce(function(s,x){return s+x},0)/vs.length,p=Math.round((m-1)/4*100),front=p>=50,w=Math.abs(p-50);
+        return '<div class="fr"><span>'+esc(f[0])+'</span><span class="fb"><b style="'+(front?'left:50%;':'right:50%;')+'width:'+w+'%;background:'+(front?'var(--rose)':'var(--violet)')+'"></b></span><span class="fv">'+(p===50?'Even':(front?a.f+' ':a.b+' ')+(front?p:100-p))+'</span></div>'}).join('')+'</div>'}).join('')+'</div>';
+    h+='<div class="card"><h2 class="sec">Spiral Index</h2><div><span class="big">'+spiral+'</span><span class="band">'+esc(sb[1])+'</span></div><p class="p" style="margin-top:12px">'+esc(sb[2])+'</p><p class="sub" style="margin:10px 0 0">'+esc(C.spiral.what)+'</p></div>';
+    h+='<div class="card"><h2 class="sec">Share your type</h2><p class="p">Send it to your partner or friends and compare.</p><div class="row"><button class="cta" id="rShare" type="button">Share</button></div><p class="ok" id="rShared" hidden>Link copied.</p></div>';
+    h+='<div class="card" id="wl"><h2 class="sec">Full report — coming soon</h2><p class="p">An in-depth English report on how your type plays out — first dates, texting, fights, breakups — is on the way. Leave your email and we\'ll let you know first.</p>'
+      +'<input class="in" id="wEmail" type="email" placeholder="you@example.com" style="margin-top:12px" autocomplete="email">'
+      +'<label class="chk"><input type="checkbox" id="wAgree"><span>I agree that RATI.lab may use my email only to notify me about the English report. I can ask for it to be deleted at any time. <a href="/en/privacy.html">Privacy</a></span></label>'
+      +'<p class="err" id="wErr"></p><button class="cta" id="wGo" type="button">Notify me</button><p class="ok" id="wOk" hidden>You\'re on the list. We\'ll email you when it\'s ready.</p></div>';
+    h+='<div style="margin-top:18px"><button class="btn2" id="rAgain" type="button">Take it again</button></div>';
+    $('rBody').innerHTML=h;
+    $('rShare').addEventListener('click',function(){var url='https://ratilab.com/en/?utm_source=share_en',txt='I got '+c+' — '+t.name+' on RATI. What\'s your love type?';track('event',{cat:'en',label:'en_share'});
+      if(navigator.share){navigator.share({title:'RATI — What\'s your love type?',text:txt,url:url}).catch(function(){})}else{copyText(txt+' '+url)}});
+    function copyText(t){function legacy(){try{var ta=document.createElement('textarea');ta.value=t;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);if(ok)$('rShared').hidden=false}catch(e){}}
+      try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){$('rShared').hidden=false},legacy)}else legacy()}catch(e){legacy()}}
+    $('wGo').addEventListener('click',function(){var em=$('wEmail').value.trim();
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)||em.length>120)return $('wErr').textContent='Please check your email address.';
+      if(!$('wAgree').checked)return $('wErr').textContent='Please check the box to agree.';
+      $('wErr').textContent='';track('inquiry',{text:'[EN waitlist] '+c,email:em});track('event',{cat:'en',label:'en_waitlist'});
+      $('wGo').disabled=true;$('wOk').hidden=false});
+    $('rAgain').addEventListener('click',function(){idx=0;ans=[];build();show('quiz');renderQ()});
+  }
+})();
+</script>
+</body>
+</html>
