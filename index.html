@@ -4991,6 +4991,8 @@ window.RATI_GUESS=(function(){
   var GL=['전혀 아니다','아니다','반반이다','그렇다','매우 그렇다'];
   function gdir(i){var qs=GQ[mode.k],ax=qs[i].axis,n=0;for(var j=0;j<i;j++)if(qs[j].axis===ax)n++;return n%2===0?1:-1}
   function gstmt(q,d){return d>0?q.opts[0]:q.opts[3]}
+  /* 지문이 '그 사람은'이 아닌 말로 끊긴 조각(예: '별일 없는 평일 저녁, 먼저 오는 연락은') — 상자에 '그 사람은 —'을 붙이면 말이 꼬여서 '…'로 잇는다 */
+  function gfrag(q){var t=String(q.stem||'').trim();return !/,?\s*그 사람은\s*$/.test(t)&&!/[.?!…"”]\s*$/.test(t)}
   function gfill(v){var f=document.getElementById('ggFill');if(!f)return;if(!v||v===3){f.style.width='0';return}var p=(v-1)*25;f.style.left=Math.min(50,p)+'%';f.style.width=Math.abs(p-50)+'%';f.style.background=v<3?'var(--violet)':'var(--rose)'}
   function renderGQ(){
     var qs=GQ[mode.k],q=qs[gidx],d=gdir(gidx),cur=(typeof gans[gidx]==='number')?gans[gidx]:0;
@@ -4998,7 +5000,7 @@ window.RATI_GUESS=(function(){
     var html='<div class="rt-qhead"><span class="rt-qno"><b>'+(gidx+1)+'</b> / 22</span>'
     +'<span class="rt-stage" style="background:'+(CATCOLOR[q.cat]||['#F1EBFB','#7C4FD8'])[0]+';color:'+(CATCOLOR[q.cat]||['#F1EBFB','#7C4FD8'])[1]+'">'+q.cat+'</span></div>'
     +'<p class="rt-guesscue">그 사람이라면?</p><h2 class="rt-q">'+q.stem.replace(/,?\s*그 사람은\s*$/,'')+'</h2>'
-    +'<div class="g2-st" style="margin:4px 0 20px;padding:13px 15px;border-radius:14px;background:#FDF2F6;border:1px solid #F3C6D8;font-weight:700;line-height:1.6;color:var(--ink);word-break:keep-all">그 사람은 — '+gstmt(q,d)+'</div>';
+    +'<div class="g2-st" style="margin:4px 0 20px;padding:13px 15px;border-radius:14px;background:#FDF2F6;border:1px solid #F3C6D8;font-weight:700;line-height:1.6;color:var(--ink);word-break:keep-all">'+(gfrag(q)?'… ':'그 사람은 — ')+gstmt(q,d)+'</div>';
     html+='<div class="gauge" role="group" aria-label="응답"><div class="g-sides" aria-hidden="true"><span class="no">아닐 것 같다</span><span class="yes">그럴 것 같다</span></div><div class="g-rail"><div class="g-line"><b id="ggFill"></b></div>';
     for(var w=1;w<=5;w++)html+='<button type="button" class="g-stop'+(cur===w?' on':'')+'" data-v="'+w+'"><span class="g-c"><i></i></span><em>'+GL[w-1]+'</em></button>';
     html+='</div></div>';
