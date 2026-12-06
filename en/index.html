@@ -93,11 +93,46 @@ label.lb{display:block;font-size:13.5px;font-weight:600;margin:16px 0 7px}
 .chk{display:flex;gap:9px;align-items:flex-start;font-size:12.5px;color:var(--slate);margin-top:12px}.chk input{margin-top:3px}
 .ok{color:#2F6B58;font-size:14px;font-weight:600;margin-top:12px}
 footer{font-size:12px;color:var(--mut);text-align:center;margin-top:36px}footer a{color:var(--mut)}
+/* shared additions — nav, home sections, types, partner test */
+.nav{display:flex;align-items:center;gap:12px}.nav a.nl{font-size:13px;font-weight:600;color:var(--slate);text-decoration:none}.nav a.nl.on{color:var(--rosed)}
+.btn2{text-align:center;text-decoration:none}a.cta{text-align:center;text-decoration:none}
+.blk{margin-top:44px}.blk h2.big2{font-size:25px;line-height:1.2;letter-spacing:-.4px;font-weight:800;margin:8px 0 10px}.blk h2.big2 em{font-style:normal;color:var(--rosed)}
+.blk p.lead2{font-size:15px;color:var(--slate)}
+.pts{display:grid;gap:10px;margin-top:16px}.pt{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 15px}.pt b{display:block;font-size:14.5px}.pt span{font-size:13.5px;color:var(--slate)}
+.steps{counter-reset:s;display:grid;gap:10px;margin-top:16px}.step{position:relative;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px 15px 14px 52px}.step::before{counter-increment:s;content:"0" counter(s);position:absolute;left:15px;top:14px;font-weight:800;font-size:15px;color:var(--rose)}.step b{display:block;font-size:14.5px}.step span{font-size:13.5px;color:var(--slate)}
+.mrow{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 16px}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}.gg a{display:block;border-radius:16px;padding:13px 14px;text-decoration:none;border:1px solid var(--line)}.gg a b{display:block;font-size:15px}.gg a span{font-size:12.5px;color:var(--slate)}
+.scale{margin-top:16px;border:1px solid var(--line);border-radius:16px;background:#fff;padding:16px 15px}.scale .trk{height:10px;border-radius:99px;background:linear-gradient(90deg,#EAF5F6,#FCEDF3 55%,#F27BA3)}.scale .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:8px}
+.is{margin-top:14px;font-size:13.5px;color:var(--slate)}.is li{margin:6px 0 0 18px}
+.cite{font-size:12px;color:var(--mut);margin-top:10px}
+.foot2{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);font-size:12px;color:var(--mut);text-align:center}.foot2 .tag{font-size:15px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:12px}.foot2 a{color:var(--mut)}.foot2 p{margin-top:8px}
+/* types */
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.tc{display:block;border:1px solid var(--line);border-radius:18px;background:#fff;padding:12px 12px 14px;text-decoration:none;color:var(--ink);text-align:center}
+.tc .im{width:92px;height:92px;margin:2px auto 6px;background-size:cover;background-position:center 12%}
+.tc b{display:block;font-size:14.5px;line-height:1.25}.tc i{display:block;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:3px;margin-top:3px}
+.tc span{display:block;font-size:12px;color:var(--slate);margin-top:6px;line-height:1.4}
+.ghead{margin-top:30px}.ghead b{font-size:18px;font-weight:800}.ghead span{font-size:13px;color:var(--slate);margin-left:8px}
+.letters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.lt{border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:#fff}.lt b{font-size:17px;font-weight:800;margin-right:6px}.lt em{font-style:normal;font-weight:700;font-size:13.5px}.lt span{display:block;font-size:12.5px;color:var(--slate)}
+.pn{display:flex;gap:10px;margin-top:16px}.pn a{flex:1;border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:#fff;text-decoration:none;color:var(--ink);font-size:13.5px;font-weight:600}.pn a small{display:block;font-weight:400;color:var(--mut);font-size:11.5px}.pn a.nx{text-align:right}
+/* partner test */
+.mode{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:14px 15px;margin-top:10px;font:inherit;cursor:pointer;color:var(--ink)}
+.mode b{display:block;font-size:16px}.mode span{display:block;font-size:13.5px;color:var(--slate)}.mode small{display:block;font-size:12px;color:var(--mut);margin-top:4px}
+.cat{display:inline-block;font-size:11.5px;font-weight:700;padding:4px 9px;border-radius:99px;margin-left:8px;vertical-align:middle}
+.stem{font-size:19px;line-height:1.4;font-weight:700;letter-spacing:-.2px;margin:16px 0 12px}
+.stmt{margin:0 0 22px;padding:13px 15px;border-radius:14px;background:var(--soft);border:1px solid #F3C6D8;font-weight:700;font-size:16.5px;line-height:1.45}
+.skip{display:block;margin:22px auto 0;border:0;background:none;font:inherit;font-size:13.5px;color:var(--mut);text-decoration:underline;cursor:pointer}
+.confs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}.conf{font-size:12px;font-weight:600;padding:5px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);color:var(--slate)}
+.kv{margin-top:12px}.kv h4{font-size:13px;font-weight:700;color:var(--rosed)}.kv p{font-size:14.5px;margin-top:2px}
+.cx{margin-top:12px;border:1px solid var(--line);border-radius:14px;padding:11px 12px;background:#fff}.cx .h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:700}.cx .tg{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.cx.good .tg{background:#E7F5EE;color:#2F6B58}.cx.neutral .tg{background:#F3F0F4;color:#5B4E5C}.cx.risk .tg{background:#FDE8EE;color:#B93A67}
+.cx b.nm{display:block;font-size:14.5px;margin-top:6px}.cx p{font-size:13.5px;color:var(--slate);margin-top:2px}
+.est{font-size:12px;color:var(--mut);margin-top:10px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top"><a class="brand" href="/en/">RATI<b>.lab</b></a><a class="ko" href="https://ratilab.com/" hreflang="ko">한국어</a></header>
+  <header class="top"><a class="brand" href="/en/">RATI<b>.lab</b></a><nav class="nav"><a class="nl" href="/en/types.html">Types</a><a class="nl" href="/en/guess.html">Partner test</a><a class="ko" href="https://ratilab.com/" hreflang="ko">한국어</a></nav></header>
 
   <!-- HOME -->
   <section class="screen on" id="home">
@@ -107,9 +142,66 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:36px}footer 
     <div class="chips"><span class="chip">40 statements</span><span class="chip">4 axes</span><span class="chip">16 types</span><span class="chip">Free · no sign-up</span></div>
     <button class="cta" id="goStart" type="button">Take the free test</button>
     <p class="fine">Takes a few minutes. There are no right answers.</p>
+    <a class="btn2" href="/en/guess.html" style="margin-top:10px">Guess someone else's type</a>
     <div class="card">
       <h2 class="sec">The four axes</h2>
       <div class="axes4" id="axes4"></div>
+    </div>
+    <div class="blk">
+      <div class="eyebrow">Why RATI</div>
+      <h2 class="big2">To understand your love life, look at <em>what you repeat</em>.</h2>
+      <p class="lead2">RATI looks at what you actually do in a relationship: when you get anxious, when you move closer, when you pull back. It doesn't judge or label anyone. It shows where you stand right now and gives you words for why the same thing keeps happening.</p>
+      <div class="pts">
+        <div class="pt"><b>Repeats have reasons</b><span>If you wobble in the same spot in every relationship, it may be a familiar attachment response, not a lack of willpower.</span></div>
+        <div class="pt"><b>Coordinates, not boxes</b><span>You get your position on four axes and the balance between them, not a fixed personality label.</span></div>
+        <div class="pt"><b>From insight to action</b><span>The result doesn't stop at a name. It describes what you do in specific moments, in everyday language.</span></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="eyebrow">Test 01 · My RATI</div>
+      <h2 class="big2">Your love type, measured on <em>four axes</em>.</h2>
+      <p class="lead2">Answer 40 statements about how you are in a relationship. You'll see your four-axis coordinates and which of the 16 RATI types fits your current pattern.</p>
+      <div class="steps">
+        <div class="step"><b>Answer real situations</b><span>Texting, conflict, showing affection. Pick what's closest to what you actually do, not your ideal self.</span></div>
+        <div class="step"><b>See your coordinates</b><span>You get a score on each axis, plus the parts within an axis where you lean both ways.</span></div>
+        <div class="step"><b>Get your type</b><span>The four letters combine into a type with a name, so the pattern is easy to remember and explain.</span></div>
+      </div>
+      <button class="cta" id="goStart2" type="button" style="margin-top:16px">Start my test</button>
+    </div>
+
+    <div class="blk">
+      <div class="eyebrow">Test 02 · Their RATI</div>
+      <h2 class="big2">Estimate <em>their type</em> from what you've seen.</h2>
+      <p class="lead2">They don't have to take the test. Answer 22 statements about how they behave, and you'll get their likely type with a confidence level for each axis. It's an estimate from observation, and the result says so.</p>
+      <div class="mrow"><span class="chip">Crush</span><span class="chip">Talking stage</span><span class="chip">Dating</span><span class="chip">Friend</span></div>
+      <a class="cta" href="/en/guess.html">Guess their type</a>
+    </div>
+
+    <div class="blk">
+      <div class="eyebrow">Spiral Index</div>
+      <h2 class="big2">How easily do small signals <em>send you spinning</em>?</h2>
+      <p class="lead2">A late reply, a short text, a change in tone. Your free result includes a 0 to 100 score for how hard signals like these hit you. In attachment terms it sits close to relationship anxiety: not a flaw, but an attachment system that reacts fast to signs of distance.</p>
+      <div class="scale"><div class="trk"></div><div class="ends"><span>0 · Calm water</span><span>100 · Storm mode</span></div></div>
+    </div>
+
+    <div class="blk">
+      <div class="eyebrow">16 types</div>
+      <h2 class="big2">Four groups, <em>sixteen types</em>.</h2>
+      <div class="gg" id="gg4"></div>
+      <a class="btn2" href="/en/types.html" style="margin-top:12px">See all 16 types</a>
+    </div>
+
+    <div class="blk">
+      <div class="eyebrow">What RATI is</div>
+      <h2 class="big2">A self-reflection tool built on <em>attachment research</em>.</h2>
+      <p class="lead2">RATI is a psychology-based content service that draws on adult attachment theory. It uses your own answers to describe how you tend to act in relationships, on four axes.</p>
+      <p class="cite">Background reading: Bowlby (1969) · Ainsworth et al. (1978) · Hazan &amp; Shaver (1987) · Bartholomew &amp; Horowitz (1991) · Brennan, Clark &amp; Shaver (1998) · Christensen &amp; Heavey (1990) · Gottman (1994)</p>
+      <ul class="is">
+        <li>It is not fortune-telling. It doesn't predict odds or fate.</li>
+        <li>It is not a dating or matchmaking service. It doesn't connect users with each other.</li>
+        <li>It is not a medical or psychological diagnosis.</li>
+      </ul>
     </div>
   </section>
 
@@ -139,7 +231,7 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:36px}footer 
   <!-- RESULT -->
   <section class="screen" id="result"><div id="rBody"></div></section>
 
-  <footer>RATI.lab · <a href="https://ratilab.com/">한국어</a> · <a href="/en/privacy.html">Privacy</a> · <a href="mailto:ratilab.official@gmail.com">ratilab.official@gmail.com</a></footer>
+  <footer class="foot2"><div class="tag">Personality tests describe who you are.<br>RATI measures how you love.</div><p>For fun and self-understanding. Not a clinical assessment · Ages 14 and up · Partner results are estimates from observation.</p><p>MBTI® is a registered trademark of The Myers-Briggs Company. RATI is a separate test and is not affiliated with it.</p><p><a href="/en/">Test</a> · <a href="/en/guess.html">Partner test</a> · <a href="/en/types.html">Types</a> · <a href="/en/privacy.html">Privacy</a> · <a href="https://ratilab.com/" hreflang="ko">한국어</a></p><p>RATI.lab · <a href="mailto:drkms104@naver.com">drkms104@naver.com</a></p></footer>
 </div>
 <script>
 (function(){
@@ -166,6 +258,8 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:36px}footer 
   $('axes4').innerHTML=AX.map(function(k){var a=C.axes[k];return '<div class="ax4"><b>'+a.f+' '+esc(a.front)+' · '+a.b+' '+esc(a.back)+'</b><span>'+esc(a.what)+'</span></div>'}).join('');
   try{if(!sessionStorage.getItem('rati_en_view')){sessionStorage.setItem('rati_en_view','1');track('event',{cat:'en',label:'en_view'});}}catch(e){track('event',{cat:'en',label:'en_view'});}
   $('goStart').addEventListener('click',function(){show('intake');track('event',{cat:'en',label:'en_intake'})});
+  $('goStart2').addEventListener('click',function(){show('intake');track('event',{cat:'en',label:'en_intake'})});
+  $('gg4').innerHTML=['RA','RU','BA','BU'].map(function(k){var g=C.groups[k];return '<a href="/en/types.html" style="background:'+g.bg+'"><b style="color:'+g.c+'">'+esc(g.name)+'</b><span>'+esc(g.line)+'</span></a>'}).join('');
 
   /* intake */
   var MB=['Not sure','INFP','INFJ','INTP','INTJ','ISFP','ISFJ','ISTP','ISTJ','ENFP','ENFJ','ENTP','ENTJ','ESFP','ESFJ','ESTP','ESTJ'];
@@ -214,6 +308,7 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:36px}footer 
   function finish(){
     res=score();$('pFill').style.width='100%';
     track('test_done',{code:res.code,n:res.n,acc:'',answers:'',ver:'v2en',ans2:ans2(),qord:ord.map(function(q){return q.id}).join(','),profile:profile});
+    try{localStorage.setItem('rati_en_code',res.code)}catch(e){}
     renderR();show('result');
   }
 
@@ -242,6 +337,8 @@ footer{font-size:12px;color:var(--mut);text-align:center;margin-top:36px}footer 
         return '<div class="fr"><span>'+esc(f[0])+'</span><span class="fb"><b style="'+(front?'left:50%;':'right:50%;')+'width:'+w+'%;background:'+(front?'var(--rose)':'var(--violet)')+'"></b></span><span class="fv">'+(p===50?'Even':(front?a.f+' ':a.b+' ')+(front?p:100-p))+'</span></div>'}).join('')+'</div>'}).join('')+'</div>';
     h+='<div class="card"><h2 class="sec">Spiral Index</h2><div><span class="big">'+spiral+'</span><span class="band">'+esc(sb[1])+'</span></div><p class="p" style="margin-top:12px">'+esc(sb[2])+'</p><p class="sub" style="margin:10px 0 0">'+esc(C.spiral.what)+'</p></div>';
     h+='<div class="card"><h2 class="sec">Share your type</h2><p class="p">Send it to your partner or friends and compare.</p><div class="row"><button class="cta" id="rShare" type="button">Share</button></div><p class="ok" id="rShared" hidden>Link copied.</p></div>';
+    h+='<div class="card"><h2 class="sec">What about them?</h2><p class="p">Guess a partner\'s or a crush\'s type from what you\'ve seen, then see where the two of you fit.</p>'
+      +'<a class="cta" href="/en/guess.html?me='+c+'" style="margin-top:12px">Guess their type</a><a class="btn2" href="/en/types.html#'+c+'" style="margin-top:10px">See all 16 types</a></div>';
     h+='<div class="card" id="wl"><h2 class="sec">Full report — coming soon</h2><p class="p">An in-depth English report on how your type plays out — first dates, texting, fights, breakups — is on the way. Leave your email and we\'ll let you know first.</p>'
       +'<input class="in" id="wEmail" type="email" placeholder="you@example.com" style="margin-top:12px" autocomplete="email">'
       +'<label class="chk"><input type="checkbox" id="wAgree"><span>I agree that RATI.lab may use my email only to notify me about the English report. I can ask for it to be deleted at any time. <a href="/en/privacy.html">Privacy</a></span></label>'
